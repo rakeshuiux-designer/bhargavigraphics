@@ -2,9 +2,12 @@ import {notFound} from "next/navigation";import Link from "next/link";import typ
 import {products,faqs} from "@/lib/products";import QuoteForm from "@/components/QuoteForm";import {waLink,SITE} from "@/lib/config";
 export const dynamicParams=false;
 export const generateStaticParams=()=>products.map(p=>({slug:p.slug}));
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const p=products.find(x=>x.slug===(await params).slug);if(!p)return{};
+type Props={params:Promise<{slug:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+const {slug}=await params;const p=products.find(x=>x.slug===slug);if(!p)return{};
 return{title:`${p.name} in Hyderabad`,description:`${p.short} Request a quotation from Bhargavi Graphics, Hyderabad.`,alternates:{canonical:`${SITE.url}/${p.slug}`}}}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const p=products.find(x=>x.slug===(await params).slug);if(!p)notFound();
+export default async function Page({params}:Props){
+const {slug}=await params;const p=products.find(x=>x.slug===slug);if(!p)notFound();
 const related=products.filter(x=>x.slug!==p.slug).slice(0,3);
 return <div className="sec"><div className="wrap">
 <div className="crumb"><Link href="/">Home</Link> / {p.name}</div>
