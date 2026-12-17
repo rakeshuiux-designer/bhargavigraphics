@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/lib/products";
+import { products, moreServices } from "@/lib/products";
 import { SITE, waLink } from "@/lib/config";
 
 const why = [
@@ -62,6 +62,13 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+          <div className="card more-services">
+            <h3>More printing services we handle</h3>
+            <div className="service-tags">
+              {moreServices.map((s) => <span className="tag" key={s}>{s}</span>)}
+            </div>
+            <p className="muted small" style={{marginTop:12}}>Don’t see your item listed? Send your requirement and we’ll confirm the best option.</p>
           </div>
         </div>
       </section>

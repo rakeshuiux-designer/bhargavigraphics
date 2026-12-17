@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { products } from "@/lib/products";
+import { products, moreServices } from "@/lib/products";
 import { SITE, waLink } from "@/lib/config";
 
 export default function QuoteForm({ product }: { product?: string }) {
@@ -17,12 +17,45 @@ export default function QuoteForm({ product }: { product?: string }) {
     setSt("loading");
     try {
       const r = await fetch("/api/quote", { method: "POST", body: fd });
-      const j = await r.json();
+      const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Failed");
       setSt("ok");
     } catch (x: any) {
+      // Fallback: if backend is not configured, open WhatsApp with the enquiry details
+      const msgText = x?.message || "";
+      const name = String(fd.get("name") || "");
+      const mobile = String(fd.get("mobile") || "");
+      const items = (product ? [product] : fd.getAll("products").map(String)).filter(Boolean).join(", ");
+      const qty = String(fd.get("quantity") || "");
+      const size = String(fd.get("size") || "");
+      const material = String(fd.get("material") || "");
+      const colour = String(fd.get("colour") || "");
+      const finishing = String(fd.get("finishing") || "");
+      const location = String(fd.get("location") || "");
+      const notes = String(fd.get("notes") || "");
+      const lines = [
+        `Hello ${SITE.name}, I would like a quotation.`,
+        name ? `Name: ${name}` : "",
+        mobile ? `Mobile: ${mobile}` : "",
+        items ? `Product(s): ${items}` : "",
+        qty ? `Quantity: ${qty}` : "",
+        size ? `Size/Dimensions: ${size}` : "",
+        material ? `Material: ${material}` : "",
+        colour ? `Colour: ${colour}` : "",
+        finishing ? `Finishing: ${finishing}` : "",
+        location ? `Delivery location: ${location}` : "",
+        notes ? `Notes: ${notes}` : "",
+      ].filter(Boolean).join("\n");
+      const wa = (SITE.whatsapp || "").replace(/[^0-9]/g, "");
+      const waUrl = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(lines)}` : "";
+      if (/not configured/i.test(msgText) && waUrl) {
+        window.open(waUrl, "_blank");
+        setSt("err");
+        setMsg("Online form submission is being set up. Your enquiry was opened in WhatsApp so you can send it now.");
+        return;
+      }
       setSt("err");
-      setMsg(x.message || "Something went wrong. Please try WhatsApp or call us.");
+      setMsg(msgText || "Something went wrong. Please try WhatsApp or call us.");
     }
   }
 
@@ -59,6 +92,10 @@ export default function QuoteForm({ product }: { product?: string }) {
             {products.map((p) => (
               <label key={p.slug} className="chk"><input type="checkbox" name="products" value={p.name} /> {p.name}</label>
             ))}
+            {moreServices.map((name) => (
+              <label key={name} className="chk"><input type="checkbox" name="products" value={name} /> {name}</label>
+            ))}
+            <label className="chk"><input type="checkbox" name="products" value="Other (details in notes)" /> Other (mention in notes)</label>
           </div>
         </fieldset>
       )}

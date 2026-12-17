@@ -42,8 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     image: `${SITE.url}/logo.png`,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Hyderabad",
-      addressRegion: "Telangana",
+      streetAddress: "1st Floor, Opp HP Petrol Bunk, Near Municipal Office, Saroornagar",
+      addressLocality: SITE.addressLocality,
+      addressRegion: SITE.addressRegion,
+      postalCode: SITE.postalCode,
       addressCountry: "IN",
     },
     areaServed: SITE.areaServed,
@@ -83,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-title">Contact</div>
               <p><a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a></p>
               <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-              <p><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">Hyderabad, Telangana (View map)</a></p>
+              <p><a href={SITE.mapLink} target="_blank" rel="noopener noreferrer">{SITE.address}</a></p>
               <p className="muted small">{SITE.hours}</p>
             </div>
             <div>
