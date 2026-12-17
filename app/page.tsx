@@ -35,7 +35,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-media card">
-            <img src="/products/pouches-printing-1.png" alt="Custom printed packaging" width="1200" height="900" />
+            <img src="/products/offset-printing-machine.png" alt="Offset printing machine at Bhargavi Graphics" width="1200" height="900" />
           </div>
         </div>
       </section>
