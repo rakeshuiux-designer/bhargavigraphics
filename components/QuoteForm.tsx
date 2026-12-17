@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { products, moreServices } from "@/lib/products";
+import { products } from "@/lib/products";
 import { SITE, waLink } from "@/lib/config";
 
 export default function QuoteForm({ product }: { product?: string }) {
@@ -91,9 +91,6 @@ export default function QuoteForm({ product }: { product?: string }) {
           <div className="checks-grid">
             {products.map((p) => (
               <label key={p.slug} className="chk"><input type="checkbox" name="products" value={p.name} /> {p.name}</label>
-            ))}
-            {moreServices.map((name) => (
-              <label key={name} className="chk"><input type="checkbox" name="products" value={name} /> {name}</label>
             ))}
             <label className="chk"><input type="checkbox" name="products" value="Other (details in notes)" /> Other (mention in notes)</label>
           </div>

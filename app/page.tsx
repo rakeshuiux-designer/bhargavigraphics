@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products, moreServices } from "@/lib/products";
+import { products } from "@/lib/products";
 import { SITE, waLink } from "@/lib/config";
 
 const why = [
@@ -35,7 +35,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-media card">
-            <img src="/products/package-printing-1.svg" alt="Custom printed packaging mockup" width="1200" height="900" />
+            <img src="/products/pouches-printing-1.png" alt="Custom printed packaging" width="1200" height="900" />
           </div>
         </div>
       </section>
@@ -53,7 +53,7 @@ export default function Home() {
             {products.map((p) => (
               <Link key={p.slug} href={`/${p.slug}`} className="card service-card">
                 <div className="media">
-                  <img src={`/products/${p.slug}-1.svg`} alt={`${p.name} sample mockup`} loading="lazy" width="1200" height="900" />
+                  <img src={p.image || `/products/${p.slug}-1.svg`} alt={`${p.name} sample`} loading="lazy" width="1200" height="900" />
                 </div>
                 <div className="card-body">
                   <h3>{p.name}</h3>
@@ -63,13 +63,7 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="card more-services">
-            <h3>More printing services we handle</h3>
-            <div className="service-tags">
-              {moreServices.map((s) => <span className="tag" key={s}>{s}</span>)}
-            </div>
-            <p className="muted small" style={{marginTop:12}}>Don’t see your item listed? Send your requirement and we’ll confirm the best option.</p>
-          </div>
+          <p className="muted small" style={{marginTop:18}}>Don&#39;t see your item listed? Send your requirement and we&#39;ll confirm the best option.</p>
         </div>
       </section>
 

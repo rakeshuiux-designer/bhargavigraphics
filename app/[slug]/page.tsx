@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} | ${SITE.name}`,
       description,
       url: `${SITE.url}/${p.slug}`,
-      images: [{ url: `/products/${p.slug}-1.svg`, width: 1200, height: 900, alt: `${p.name} mockup` }],
+      images: [{ url: p.image || `/products/${p.slug}-1.svg`, width: 1200, height: 900, alt: `${p.name}` }],
     },
-    twitter: { card: "summary_large_image", title: `${title} | ${SITE.name}`, description, images: [`/products/${p.slug}-1.svg`] },
+    twitter: { card: "summary_large_image", title: `${title} | ${SITE.name}`, description, images: [p.image || `/products/${p.slug}-1.svg`] },
   };
 }
 
@@ -57,9 +57,9 @@ export default async function Page({ params }: Props) {
         </div>
 
         <div className="grid gallery">
-          {[1, 2, 3].map((i) => (
-            <div className="card media" key={i}>
-              <img src={`/products/${p.slug}-${i}.svg`} alt={`${p.name} example mockup ${i}`} loading={i === 1 ? "eager" : "lazy"} width="1200" height="900" />
+          {(p.image ? [p.image, `/products/${p.slug}-2.svg`, `/products/${p.slug}-3.svg`] : [1,2,3].map((i)=>`/products/${p.slug}-${i}.svg`)).map((src, idx) => (
+            <div className="card media" key={src+idx}>
+              <img src={src} alt={`${p.name} example ${idx + 1}`} loading={idx === 0 ? "eager" : "lazy"} width="1200" height="900" />
             </div>
           ))}
         </div>
@@ -106,7 +106,7 @@ export default async function Page({ params }: Props) {
             {related.map((r) => (
               <Link className="card service-card" key={r.slug} href={`/${r.slug}`}>
                 <div className="media">
-                  <img src={`/products/${r.slug}-1.svg`} alt={`${r.name} sample mockup`} loading="lazy" width="1200" height="900" />
+                  <img src={r.image || `/products/${r.slug}-1.svg`} alt={`${r.name} sample`} loading="lazy" width="1200" height="900" />
                 </div>
                 <div className="card-body">
                   <h3>{r.name}</h3>
