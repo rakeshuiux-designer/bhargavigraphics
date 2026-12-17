@@ -1,33 +1,84 @@
 "use client";
-import {useState} from "react";
-import {products} from "@/lib/products";
-export default function QuoteForm({product}:{product?:string}){
-const [st,setSt]=useState<"idle"|"loading"|"ok"|"err">("idle");const [msg,setMsg]=useState("");
-async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(st==="loading")return;
-const fd=new FormData(e.currentTarget);const f=fd.get("file") as File;
-if(f&&f.size>5*1024*1024){setSt("err");setMsg("File must be under 5 MB.");return}
-if(!product&&!fd.getAll("products").length){setSt("err");setMsg("Please select at least one product.");return}
-setSt("loading");
-try{const r=await fetch("/api/quote",{method:"POST",body:fd});const j=await r.json();
-if(!r.ok)throw new Error(j.error||"Failed");setSt("ok")}catch(x:any){setSt("err");setMsg(x.message||"Something went wrong. Please try WhatsApp.")}}
-if(st==="ok")return <div className="card"><h3>Thank you!</h3><p>Your quotation request has been received. Our team will contact you shortly.</p></div>;
-return <form onSubmit={submit} className="card form" id="quote">
-<h2>Request a Quotation</h2><p>Tell us your printing requirements. Share your specifications and our team will get in touch with you.</p>
-<input type="text" name="website" tabIndex={-1} autoComplete="off" style={{display:"none"}}/>
-<label>Full Name *<input name="name" required/></label>
-<label>Company / Business Name<input name="company"/></label>
-<label>Mobile Number *<input name="mobile" required pattern="[6-9][0-9]{9}" inputMode="numeric" title="10-digit Indian mobile number"/></label>
-<label>WhatsApp Number<input name="whatsapp" inputMode="numeric"/></label>
-<label>Email Address *<input name="email" type="email" required/></label>
-{product?<label>Product<input name="products" value={product} readOnly/></label>:
-<fieldset><legend>Products *</legend>{products.map(p=><label key={p.slug} className="chk"><input type="checkbox" name="products" value={p.name}/> {p.name}</label>)}</fieldset>}
-<label>Required Quantity *<input name="quantity" required/></label>
-<label>Product Size / Dimensions<input name="size"/></label>
-<label>Paper / Material<input name="material"/></label>
-<label>Colour Requirements<input name="colour"/></label>
-<label>Finishing Requirements<input name="finishing"/></label>
-<label>Delivery Location *<input name="location" required/></label>
-<label>Additional Instructions<textarea name="notes" rows={4}/></label>
-<label>Upload Design / Reference (PDF, JPG, PNG, AI, CDR; max 5 MB)<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.ai,.cdr"/></label>
-{st==="err"&&<p role="alert" className="err">{msg}</p>}
-<button className="btn" disabled={st==="loading"}>{st==="loading"?"SUBMITTING…":"SUBMIT QUOTATION REQUEST"}</button></form>}
+import { useState } from "react";
+import { products } from "@/lib/products";
+import { SITE, waLink } from "@/lib/config";
+
+export default function QuoteForm({ product }: { product?: string }) {
+  const [st, setSt] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const [msg, setMsg] = useState("");
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (st === "loading") return;
+    const fd = new FormData(e.currentTarget);
+    const f = fd.get("file") as File;
+    if (f && f.size > 5 * 1024 * 1024) { setSt("err"); setMsg("File must be under 5 MB."); return; }
+    if (!product && !fd.getAll("products").length) { setSt("err"); setMsg("Please select at least one product."); return; }
+    setSt("loading");
+    try {
+      const r = await fetch("/api/quote", { method: "POST", body: fd });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || "Failed");
+      setSt("ok");
+    } catch (x: any) {
+      setSt("err");
+      setMsg(x.message || "Something went wrong. Please try WhatsApp or call us.");
+    }
+  }
+
+  if (st === "ok") {
+    return (
+      <div className="card success-card">
+        <h3>Thank you! Your quotation request has been received.</h3>
+        <p>Our team will review your requirements and contact you shortly (usually within business hours).</p>
+        <p className="muted">Need a faster response? <a href={waLink(product)} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> or call <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="card form" id="quote">
+      <h2>Request a Quotation</h2>
+      <p className="muted">Share your specifications and we’ll get back with the right printing solution and quote.</p>
+      <div className="form-note">MOQ starts from 500 pieces per item. Typical turnaround: ~3 days after approval. Payment: Bank Transfer / UPI.</div>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" style={{ display: "none" }} aria-hidden="true" />
+      <div className="form-grid">
+        <label>Full Name *<input name="name" required placeholder="Your name" /></label>
+        <label>Company / Business Name<input name="company" placeholder="Company (optional)" /></label>
+        <label>Mobile Number *<input name="mobile" required pattern="[6-9][0-9]{9}" inputMode="numeric" title="10-digit Indian mobile number" placeholder="10-digit mobile number" /></label>
+        <label>WhatsApp Number<input name="whatsapp" inputMode="numeric" placeholder="WhatsApp number (if different)" /></label>
+        <label className="full">Email Address *<input name="email" type="email" required placeholder="you@example.com" /></label>
+      </div>
+
+      {product ? (
+        <label>Product<input name="products" value={product} readOnly /></label>
+      ) : (
+        <fieldset className="product-fieldset">
+          <legend>Products * <span className="muted small">(select one or more)</span></legend>
+          <div className="checks-grid">
+            {products.map((p) => (
+              <label key={p.slug} className="chk"><input type="checkbox" name="products" value={p.name} /> {p.name}</label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <div className="form-grid">
+        <label>Required Quantity *<input name="quantity" required placeholder="e.g. 1000 pieces" /></label>
+        <label>Product Size / Dimensions<input name="size" placeholder="e.g. 10 x 6 x 3 inches" /></label>
+        <label>Paper / Material<input name="material" placeholder="e.g. 300 GSM art card / corrugated" /></label>
+        <label>Colour Requirements<input name="colour" placeholder="Single / Multi-colour (CMYK) / Pantone" /></label>
+        <label>Finishing Requirements<input name="finishing" placeholder="Lamination, UV, foiling, die-cut, etc." /></label>
+        <label>Delivery Location *<input name="location" required placeholder="City / area" /></label>
+      </div>
+      <label>Additional Instructions<textarea name="notes" rows={4} placeholder="Share any details: design support needed, deadline, reference link, etc." /></label>
+      <label>Upload Design / Reference (PDF, JPG, PNG, AI, CDR; max 5 MB)<input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.ai,.cdr" /></label>
+      {st === "err" && <p role="alert" className="err">{msg}</p>}
+      <div className="form-actions">
+        <button className="btn" disabled={st === "loading"}>{st === "loading" ? "Submitting..." : "Submit Quotation Request"}</button>
+        <a className="btn o" href={waLink(product)} target="_blank" rel="noopener noreferrer">Or WhatsApp Us</a>
+      </div>
+      <p className="muted small">By submitting, you agree to be contacted by {SITE.name} regarding this enquiry.</p>
+    </form>
+  );
+}
