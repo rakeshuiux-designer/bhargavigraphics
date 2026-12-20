@@ -9,6 +9,27 @@ export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 type Props = { params: Promise<{ slug: string }> };
 
+const relatedServiceSlugs: Record<string, string[]> = {
+  "packaging-cardboard-bulk-printing": ["flute-board-printing", "pouches-printing", "labels-stickers-printing"],
+  "flute-board-printing": ["packaging-cardboard-bulk-printing", "hoarding-stalls-standees", "pouches-printing"],
+  "cloth-printing": ["screen-printing", "gift-items-printing", "jute-carry-bags-printing"],
+  "brochure-printing": ["flyers-pamphlets", "visiting-card-printing", "letterhead-printing"],
+  "flyers-pamphlets": ["brochure-printing", "visiting-card-printing", "hoarding-stalls-standees"],
+  "id-cards": ["letterhead-printing", "bill-books", "visiting-card-printing"],
+  "bill-books": ["letterhead-printing", "visiting-card-printing", "report-covers-files"],
+  "letterhead-printing": ["bill-books", "visiting-card-printing", "brochure-printing"],
+  "visiting-card-printing": ["letterhead-printing", "brochure-printing", "flyers-pamphlets"],
+  "pouches-printing": ["packaging-cardboard-bulk-printing", "labels-stickers-printing", "flute-board-printing"],
+  "labels-stickers-printing": ["pouches-printing", "packaging-cardboard-bulk-printing", "flute-board-printing"],
+  "screen-printing": ["cloth-printing", "gift-items-printing", "jute-carry-bags-printing"],
+  "gift-items-printing": ["key-chains-printing", "cloth-printing", "jute-carry-bags-printing"],
+  "flex-vinyl-printing": ["hoarding-stalls-standees", "flute-board-printing", "flyers-pamphlets"],
+  "jute-carry-bags-printing": ["gift-items-printing", "screen-printing", "cloth-printing"],
+  "hoarding-stalls-standees": ["flex-vinyl-printing", "flute-board-printing", "flyers-pamphlets"],
+  "key-chains-printing": ["gift-items-printing", "visiting-card-printing", "jute-carry-bags-printing"],
+  "report-covers-files": ["bill-books", "letterhead-printing", "brochure-printing"],
+};
+
 const titleBySlug: Record<string, string> = {
   "packaging-cardboard-bulk-printing": "Cardboard Packaging Printing Hyderabad",
   "flute-board-printing": "Flute Board Printing Hyderabad",
@@ -75,7 +96,9 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) notFound();
-  const related = products.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const related = (relatedServiceSlugs[p.slug] || [])
+    .map((slug) => products.find((x) => x.slug === slug))
+    .filter((item): item is (typeof products)[number] => Boolean(item));
 
   return (
     <div className="sec">
