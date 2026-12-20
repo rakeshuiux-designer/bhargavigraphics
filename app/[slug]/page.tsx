@@ -9,12 +9,54 @@ export const dynamicParams = false;
 export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
 type Props = { params: Promise<{ slug: string }> };
 
+const titleBySlug: Record<string, string> = {
+  "packaging-cardboard-bulk-printing": "Cardboard Packaging Printing Hyderabad",
+  "flute-board-printing": "Flute Board Printing Hyderabad",
+  "cloth-printing": "T-Shirt & Cloth Printing Hyderabad",
+  "brochure-printing": "Brochure & Catalogue Printing Hyderabad",
+  "flyers-pamphlets": "Flyer & Pamphlet Printing Hyderabad",
+  "id-cards": "ID Card Printing Hyderabad",
+  "bill-books": "Bill & Voucher Book Printing Hyderabad",
+  "letterhead-printing": "Letterhead Printing Hyderabad",
+  "visiting-card-printing": "Visiting Card Printing Hyderabad",
+  "pouches-printing": "Printed Packaging Pouches Hyderabad",
+  "labels-stickers-printing": "Label & Sticker Printing Hyderabad",
+  "screen-printing": "Screen Printing Hyderabad",
+  "gift-items-printing": "Promotional Gift Printing Hyderabad",
+  "flex-vinyl-printing": "Flex & Vinyl Printing Hyderabad",
+  "jute-carry-bags-printing": "Jute & Carry Bag Printing Hyderabad",
+  "hoarding-stalls-standees": "Hoardings & Standees Hyderabad",
+  "key-chains-printing": "Custom Keychain Printing Hyderabad",
+  "report-covers-files": "OP Files & Report Covers Hyderabad",
+};
+
+const descriptionBySlug: Record<string, string> = {
+  "packaging-cardboard-bulk-printing": "Custom cardboard boxes and product packaging for business orders. Request a tailored quote from Bhargavi Graphics.",
+  "flute-board-printing": "Printed flute boards and corrugated display packaging. Share your size and quantity for a quote.",
+  "cloth-printing": "Custom T-shirt, cloth flag and fabric printing for businesses and events. Request a printing quote.",
+  "brochure-printing": "Bi-fold, tri-fold and multi-page brochure and catalogue printing. Request a custom quote.",
+  "flyers-pamphlets": "Promotional flyer and pamphlet printing for businesses, campaigns and events. Request a quote.",
+  "id-cards": "Custom ID card printing for offices, schools and organisations. Share your requirements for a quote.",
+  "bill-books": "Custom bill books, voucher books and receipt books for businesses. Request a printing quote.",
+  "letterhead-printing": "Branded letterhead and office stationery printing for businesses. Request a custom quote.",
+  "visiting-card-printing": "Business and visiting card printing with paper and finish options. Request a quote.",
+  "pouches-printing": "Custom printed flexible packaging pouches for products. Share specifications for a quote.",
+  "labels-stickers-printing": "Product labels, roll labels and die-cut sticker printing. Request a custom quote.",
+  "screen-printing": "Screen printing for garments, fabric and promotional items. Share your quantity and design for a quote.",
+  "gift-items-printing": "Custom printed promotional and corporate gift items. Ask Bhargavi Graphics for a tailored quote.",
+  "flex-vinyl-printing": "Flex banner and vinyl printing for business promotion, shops and events. Request a quote.",
+  "jute-carry-bags-printing": "Custom printed jute and carry bags for shops, events and branding. Request a quote.",
+  "hoarding-stalls-standees": "Hoarding graphics, stall branding and promotional standees for events. Request a quote.",
+  "key-chains-printing": "Custom printed keychains for promotional gifts and events. Share your quantity for a quote.",
+  "report-covers-files": "OP files, X-ray covers and report cover printing for clinics and businesses. Request a quote.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = `${p.name} in Hyderabad`;
-  const description = `${p.short} Customised printing by ${SITE.name} in Hyderabad. Serving Telangana and Andhra Pradesh. Request a quotation.`;
+  const title = titleBySlug[slug] || `${p.name} Printing Hyderabad`;
+  const description = descriptionBySlug[slug] || `${p.short} Request a custom printing quotation from ${SITE.name} in Hyderabad.`;
   return {
     title,
     description,
@@ -23,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${title} | ${SITE.name}`,
       description,
       url: `${SITE.url}/${p.slug}`,
-      images: [{ url: p.image || `/products/${p.slug}-1.svg`, width: 1200, height: 900, alt: `${p.name}` }],
+      images: [{ url: p.image || `/products/${p.slug}-1.svg`, width: 1200, height: 900, alt: p.name }],
     },
     twitter: { card: "summary_large_image", title: `${title} | ${SITE.name}`, description, images: [p.image || `/products/${p.slug}-1.svg`] },
   };
@@ -41,7 +83,7 @@ export default async function Page({ params }: Props) {
         <div className="crumb"><Link href="/">Home</Link> / <Link href="/#services">Services</Link> / {p.name}</div>
         <div className="page-hero">
           <div>
-            <p className="eyebrow">Service</p>
+            <p className="eyebrow">Service in Hyderabad · Telangana · Andhra Pradesh</p>
             <h1>{p.name} in Hyderabad</h1>
             <p className="lead">{p.intro}</p>
             <div className="row">
@@ -49,9 +91,9 @@ export default async function Page({ params }: Props) {
               <a className="btn g" href={waLink(p.name)} target="_blank" rel="noopener noreferrer">WhatsApp about this</a>
             </div>
             <div className="hero-points">
-              <span>MOQ: 500+ pieces</span>
-              <span>Typical turnaround: 3 days</span>
-              <span>Custom sizes available</span>
+              <span>Custom sizes and specifications</span>
+              <span>Quantity-based quotations</span>
+              <span>Serving Telangana &amp; Andhra Pradesh</span>
             </div>
           </div>
         </div>
@@ -73,13 +115,13 @@ export default async function Page({ params }: Props) {
             <p className="muted small">Need a custom size, material, or finish? Mention it in your quotation request.</p>
           </div>
           <div className="card content-card">
-            <h2>Good to know</h2>
+            <h2>Quotation and order details</h2>
             <ul className="detail-list">
-              <li><strong>Minimum order:</strong> 500 pieces per item (may vary by spec)</li>
-              <li><strong>Turnaround:</strong> Around 3 days after approval &amp; confirmation</li>
-              <li><strong>Design:</strong> Share your own artwork or ask for design assistance</li>
-              <li><strong>Delivery:</strong> Hyderabad, Telangana, and Andhra Pradesh</li>
-              <li><strong>Payment:</strong> Bank Transfer / UPI</li>
+              <li><strong>Quantity:</strong> Confirmed according to the selected product and specifications</li>
+              <li><strong>Materials and finish:</strong> Share your preferred material, paper GSM, and finishing requirements</li>
+              <li><strong>Design:</strong> Share your own artwork or ask about design assistance</li>
+              <li><strong>Delivery:</strong> Serving Hyderabad, Telangana, and Andhra Pradesh; transport charges may apply</li>
+              <li><strong>Payment:</strong> 50% advance; balance before dispatch</li>
             </ul>
           </div>
         </div>
