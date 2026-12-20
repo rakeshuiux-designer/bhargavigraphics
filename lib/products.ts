@@ -31,11 +31,12 @@ export const products: Product[] = [
 ];
 
 export const faqs: [string, string][] = [
-  ["What is the minimum order quantity?", "Minimum order quantity is 500 pieces per item (may vary by product/specification). Share your requirement and we will confirm the exact MOQ."],
-  ["Can I provide my own design?", "Yes. You can upload your own artwork/design with your enquiry. We also provide graphic design support if you need help."],
-  ["Do you offer customised sizes?", "Yes. Custom sizes and specifications are available based on your product and packaging needs."],
-  ["Do you provide design assistance?", "Yes. Our team can assist with graphic design and print-ready artwork. Mention your requirement in the form."],
-  ["What is the typical turnaround time?", "Typical turnaround time is around 3 days after design approval and order confirmation (depends on quantity and job type)."],
-  ["Which areas do you deliver to?", "We serve Hyderabad, across Telangana, and Andhra Pradesh."],
-  ["How can I get a quotation and pay?", "Submit the quotation form or message us on WhatsApp with your specs. Quotations are shared based on requirements. Payment is accepted mainly via Bank Transfer / UPI."],
+  ["What is the minimum order quantity?", "Minimum quantities depend on the product and its specifications. Share the item and required quantity in your quotation request so we can confirm what is possible."],
+  ["Can I provide my own design?", "Yes. You can share your own print-ready artwork with your enquiry. Graphic design assistance is also available if you need help preparing your design."],
+  ["Do you offer customised sizes and materials?", "Yes. Options depend on the product. Include your preferred size, material or paper GSM, colour, and finishing requirements when requesting a quotation."],
+  ["Do you provide design assistance?", "Yes. Mention the design support you need in your quotation request so the requirement can be reviewed."],
+  ["How long will my printing order take?", "The production timeline depends on the product, quantity, material, finishing, and design approval. The expected timeline will be confirmed with your quotation."],
+  ["Which areas do you serve?", "Bhargavi Graphics serves customers across Hyderabad, Telangana, and Andhra Pradesh."],
+  ["How do payment and delivery work?", "A 50% advance is required to begin the order. The balance is payable when the printed material is ready, before dispatch. Deliveries to Andhra Pradesh and Telangana can be arranged through RTC Cargo; transport charges are payable by the customer."],
+  ["How can I get a quotation?", "Use the Request a Quote form or contact Bhargavi Graphics on WhatsApp. Share the product, quantity, size, material, finishing, delivery location, and artwork if available."],
 ];

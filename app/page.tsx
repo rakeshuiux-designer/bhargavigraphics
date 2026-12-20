@@ -5,10 +5,10 @@ import { SITE, waLink } from "@/lib/config";
 const why = [
   { title: "Customised solutions", text: "Sizes, materials, finishes, and quantities tailored to your requirement." },
   { title: "Design support", text: "Share your own artwork or get graphic design assistance from our team." },
-  { title: "Bulk orders welcome", text: "MOQ starts from 500 pieces per item (depends on product/specification)." },
-  { title: "Reliable turnaround", text: "Typical turnaround is around 3 days after design approval and confirmation." },
-  { title: "Serving South India", text: "Delivery across Hyderabad, Telangana, and Andhra Pradesh." },
-  { title: "Clear communication", text: "Quick quotations over WhatsApp/phone with practical print guidance." },
+  { title: "Product-specific quantities", text: "Order quantities depend on the product and specifications. Ask us to confirm your requirement." },
+  { title: "Made to your brief", text: "Production timelines are confirmed with your quotation based on the job and specifications." },
+  { title: "Serving Telangana & Andhra Pradesh", text: "We serve customers across Hyderabad, Telangana, and Andhra Pradesh." },
+  { title: "Clear communication", text: "Request a quotation by sharing your product, quantity, size, material, and finish." },
 ];
 
 export default function Home() {
@@ -20,8 +20,8 @@ export default function Home() {
             <p className="eyebrow">Printing & Packaging in Hyderabad</p>
             <h1>Professional Printing &amp; Packaging Solutions for Growing Businesses.</h1>
             <p className="lead">
-              From premium product packaging to commercial printing, {SITE.name} delivers customised printing
-              solutions for businesses, manufacturers, and brands.
+              From product packaging to commercial printing, {SITE.name} provides customised printing
+              solutions for businesses, manufacturers, and brands across Telangana and Andhra Pradesh.
             </p>
             <div className="row">
               <Link className="btn" href="/request-a-quote">Request a Quote</Link>
@@ -29,13 +29,13 @@ export default function Home() {
               <a className="btn g" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
             </div>
             <div className="hero-points">
-              <span>MOQ: 500+ pieces</span>
-              <span>Typical turnaround: 3 days</span>
+              <span>Product-specific order quantities</span>
+              <span>Custom specifications and finishes</span>
               <span>Hyderabad • Telangana • Andhra Pradesh</span>
             </div>
           </div>
           <div className="hero-media card">
-            <img src="/products/offset-printing-machine.png" alt="Offset printing machine at Bhargavi Graphics" width="1200" height="900" />
+            <img src="/products/offset-printing-machine.png" alt="Offset printing equipment for commercial printing" width="1200" height="900" />
           </div>
         </div>
       </section>
@@ -92,8 +92,8 @@ export default function Home() {
             <p className="eyebrow">Portfolio</p>
             <h2>See Our Design &amp; Print Work</h2>
             <p className="muted">
-              We’ve worked on packaging, labels, cards, brochures, and brand print materials for different businesses.
-              View a selection of our work in the portfolio.
+              Explore examples of packaging, labels, cards, brochures, and other print materials.
+              View a selection of design and print work in the portfolio.
             </p>
             <div className="row">
               <a className="btn o" href={SITE.portfolio} target="_blank" rel="noopener noreferrer">View Portfolio</a>
@@ -106,7 +106,7 @@ export default function Home() {
               <li>Custom sizes and materials</li>
               <li>Own design accepted (print-ready files)</li>
               <li>Graphic design assistance available</li>
-              <li>Quotation based on specs and quantity</li>
+              <li>Quotation based on specifications and quantity</li>
               <li>Payment: Bank Transfer / UPI</li>
             </ul>
           </div>
@@ -117,7 +117,7 @@ export default function Home() {
         <div className="wrap cta-band-inner">
           <div>
             <h2>Have a Printing Requirement?</h2>
-            <p>Share your product, quantity, size, and location. We’ll get back with the right printing solution and quote.</p>
+            <p>Share your product, quantity, size, and location. We’ll review your requirements and provide a quotation.</p>
             <p className="contact-line">
               <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a> <span aria-hidden="true">•</span> <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             </p>
